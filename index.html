@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>爱抚奇偶十一周年学生证制作小工具</title>
+    <link rel="icon" type="image/x-icon" href="/favicon.ico?v=1">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@400;700&family=Noto+Serif+SC:wght@400;700&family=ZCOOL+XiaoWei&display=swap" rel="stylesheet">
+    <link href="https://db.onlinewebfonts.com/c/09d5772629cb46bc57208ddfd7b77f63?family=Carol+Gothic+W10+Regular" rel="stylesheet">
+    <link rel="stylesheet" href="idcard.css">
+</head>
+<body>
+    <div class="container">
+       
+        <div class="card-title">爱抚奇偶学生证假证办理</div>
+        
+        <div class="card-preview">
+            <div id="student-card">
+                <div class="card-header">
+                    <div class="university-name" id="display-university">Chaldea Academy</div>
+                    <div class="card-type">学生証</div>
+                </div>
+                
+                <div class="card-body">
+                    <div class="photo-section" id="photo-area">
+                        <div class="placeholder">请上传<br>证件照</div>
+                    </div>
+                    
+                    <div class="info-section">
+                        <div class="info-header">
+                            <div class="student-id">学籍番号 <span id="display-id">301</span></div>
+                        </div>
+                        <div class="student-name" id="display-name">カルナ〔サンタ〕</div>
+                        <div class="divider"></div>
+                        <div class="info-grid">
+                            <div class="label">クラス</div>
+                            <div class="value" id="display-class">セイバー</div>
+                            <div class="label">属　性</div>
+                            <div class="value" id="display-attribute">秩序・善</div>
+                            <div class="label">宝　具</div>
+                            <div class="value" id="display-noble-phantasm"><ruby><rb>聖人連続拳</rb><rt>ウィニング・アルカプトラ</rt></ruby></div>
+
+                        </div>
+                        <div class="explain">上記の者は本学の学生であることを証明する。</div>
+                        <div class="university-name" id="display-university-ja">カルデア学園</div>
+                    </div>
+                </div>
+                
+                <div class="card-footer">
+                </div>
+            </div>
+        </div>
+
+         <div class="control-panel">
+            <h2>学生证设置</h2>
+            <div class="tips-section" id="tips-section">👓 加载中……</div>
+            
+            <div class="control-groups-row">
+                <div class="control-group">
+                    <label>主色</label>
+                    <input type="color" id="color-picker" value="#172A88">
+                </div>
+                
+                <div class="control-group">
+                    <label>标题文本色</label>
+                    <input type="color" id="title-color-picker" value="#ffffff">
+                </div>
+            </div>
+            
+            <div class="control-group">
+                <label>学校名称</label>
+                <input type="text" id="input-university" placeholder="请输入学校名称" value="Chaldea Academy">
+                <input type="text" id="input-university-ja" placeholder="请输入学校名称（日文）" value="カルデア学園" style="margin-top: 8px;">
+            </div>
+            
+            <div class="control-groups-row">
+                <div class="control-group">
+                    <label>姓名</label>
+                    <input type="text" id="input-name" placeholder="请输入姓名" value="カルナ〔サンタ〕">
+                </div>
+                
+                <div class="control-group">
+                    <label>学号</label>
+                    <input type="text" id="input-id" placeholder="请输入学号" value="301">
+                </div>
+            </div>
+            
+            <div class="control-group">
+                <label>上传证件照</label>
+                <input type="file" id="photo-upload" accept="image/*">
+            </div>
+            
+            <div class="control-group">
+                <label>职阶</label>
+                <select id="select-class">
+                    <option value="セイバー">Saber</option>
+                    <option value="アーチャー">Archer</option>
+                    <option value="ランサー">Lancer</option>
+                    <option value="ライダー">Rider</option>
+                    <option value="キャスター">Caster</option>
+                    <option value="アサシン">Assassin</option>
+                    <option value="バーサーカー">Berserker</option>
+                    <option value="シールダー">Shielder</option>
+                    <option value="シールダー・パラディーン">Shielder Paladin</option>
+                    <option value="ルーラー">Ruler</option>
+                    <option value="アヴェンジャー">Avenger</option>
+                    <option value="アルターエゴ">Alterego</option>
+                    <option value="ムーンキャンサー">MoonCancer</option>
+                    <option value="フォーリナー">Foreigner</option>
+                    <option value="プリテンダー">Pretender</option>
+                    <option value="ビースト">Beast</option>
+                    <option value="アンビースト">UnBeast</option>
+                </select>
+                <input type="text" id="input-class-custom" placeholder="自定义职阶" style="margin-top: 8px;">
+            </div>
+            
+            <div class="control-groups-row">
+                <div class="control-group">
+                    <label>道德属性</label>
+                    <select id="select-attribute">
+                        <option value="秩序">秩序</option>
+                        <option value="混沌">混沌</option>
+                        <option value="中立">中立</option>
+                    </select>
+                    <input type="text" id="input-attribute-custom" placeholder="自定义道德属性" style="margin-top: 8px;">
+                </div>
+                
+                <div class="control-group">
+                    <label>规则属性</label>
+                    <select id="select-attribute2">
+                        <option value="">（留空）</option>
+                        <option value="善">善</option>
+                        <option value="恶">恶</option>
+                        <option value="中庸">中庸</option>
+                        <option value="狂">狂</option>
+                        <option value="夏">夏</option>
+                        <option value="花嫁">花嫁</option>
+                    </select>
+                    <input type="text" id="input-attribute2-custom" placeholder="自定义规则属性" style="margin-top: 8px;">
+                </div>
+            </div>
+            
+            <div class="control-groups-row">
+                <div class="control-group">
+                    <label>宝具名</label>
+                    <input type="text" id="input-np-name" placeholder="请输入宝具名" value="聖人連続拳">
+                </div>
+                
+                <div class="control-group">
+                    <label>宝具读音</label>
+                    <input type="text" id="input-np-reading" placeholder="请输入宝具读音" value="ウィニング・アルカプトラ">
+                </div>
+            </div>
+            
+            <button class="export-btn" id="export-btn">导出PNG图片</button>
+        </div>
+        
+    </div>
+    
+    <!-- 图片裁切弹窗 -->
+    <div class="crop-modal" id="crop-modal">
+        <div class="crop-container">
+            <h3 style="text-align: center; margin-bottom: 15px; font-size: 16px;">拖动裁切框选择证件照区域</h3>
+            <div class="crop-canvas-wrapper" id="crop-canvas-wrapper">
+                <canvas id="crop-canvas"></canvas>
+                <div class="crop-box" id="crop-box">
+                    <div class="crop-handle top-left"></div>
+                    <div class="crop-handle top-right"></div>
+                    <div class="crop-handle bottom-left"></div>
+                    <div class="crop-handle bottom-right"></div>
+                </div>
+            </div>
+            <div class="crop-buttons">
+                <button class="crop-btn cancel" id="crop-cancel">取消</button>
+                <button class="crop-btn confirm" id="crop-confirm">确认裁切</button>
+            </div>
+        </div>
+    </div>
+    
+    <script src="idcard.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,421 @@
+:root {
+    --card-primary: #172A88;
+    --card-title-color: #ffffff;
+    --font-heading: "Carol Gothic W10 Regular", "ZCOOL XiaoWei", 'Noto Serif SC', Georgia, serif;
+    --font-body: 'Shippori Mincho', 'Noto Serif SC', serif;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family:  'Noto Serif SC',  serif;
+    background: #f5f5f5;
+    user-select: none;
+    -webkit-user-select: none;
+    -moz-user-select: none;
+    -ms-user-select: none;
+    min-height: 100vh;
+    padding: 30px;
+}
+
+input, textarea, select {
+    user-select: text;
+    -webkit-user-select: text;
+    -moz-user-select: text;
+    -ms-user-select: text;
+}
+
+.container {
+    max-width: 1360px;
+    margin: 0 auto;
+    display: flex;
+    gap: 30px;
+    flex-wrap: wrap;
+    justify-content: center;
+}
+
+.control-panel {
+    background: white;
+    border-radius: 8px;
+    padding: 20px;
+    width: 500px;
+    max-width: 100%;
+    box-shadow: 0 1px 4px rgba(0, 0, 0, 0.08);
+}
+
+.control-panel h2 {
+    color: #333;
+    margin-bottom: 20px;
+    font-size: 22px;
+    border-bottom: 2px solid #eee;
+    padding-bottom: 10px;
+}
+
+.control-groups-row {
+    display: flex;
+    gap: 16px;
+    margin-bottom: 20px;
+}
+
+.control-groups-row .control-group {
+    flex: 1;
+    margin-bottom: 0;
+}
+
+.control-group {
+    margin-bottom: 20px;
+}
+
+.control-group label {
+    display: block;
+    margin-bottom: 8px;
+    color: #555;
+    font-size: 16px;
+}
+
+.control-group input[type="color"] {
+    width: 100%;
+    height: 40px;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+}
+
+.control-group input[type="text"],
+.control-group input[type="file"],
+.control-group select {
+    width: 100%;
+    padding: 10px 12px;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    font-size: 16px;
+    transition: border-color 0.3s;
+}
+
+.control-group select {
+    appearance: none;
+    background: white url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%23666' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'%3E%3C/polyline%3E%3C/svg%3E") no-repeat right 10px center;
+    padding-right: 36px;
+}
+
+.control-group input[type="text"]:focus,
+.control-group select:focus {
+    outline: none;
+    border-color: var(--card-primary);
+}
+
+.control-group input[type="file"] {
+    padding: 8px 12px;
+    background: #f8f9fa;
+    cursor: pointer;
+}
+
+.export-btn {
+    width: 100%;
+    padding: 12px;
+    background: var(--card-primary);
+    color: var(--card-title-color);
+    border: none;
+    border-radius: 6px;
+    font-size: 15px;
+    cursor: pointer;
+    transition: background 0.2s;
+}
+
+.export-btn:hover {
+    opacity: 0.9;
+}
+
+.card-title {
+    width: 822px;
+    max-width: 100%;
+    text-align: center;
+    font-size: 28px;
+    font-weight: bold;
+    color: #333;
+    margin-bottom: 16px;
+}
+
+.card-preview {
+    width: 822px;
+    max-width: 100%;
+    overflow: hidden;
+}
+
+#student-card {
+    background: white;
+    border-radius:18px;
+    overflow: hidden;
+    box-shadow: 0 2px 12px rgba(0, 0, 0, 0.08);
+    width: 822px;
+    height: 515px;
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    transform-origin: top left;
+}
+
+.tips-section {
+    text-align: center;
+    font-size: 13px;
+    color: #888;
+    margin-bottom: 16px;
+    transition: color 0.2s;
+}
+
+.tips-section:hover {
+    color: #555;
+}
+
+/* 图片裁切弹窗 */
+.crop-modal {
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.7);
+    z-index: 1000;
+    align-items: center;
+    justify-content: center;
+}
+
+.crop-modal.show {
+    display: flex;
+}
+
+.crop-container {
+    background: white;
+    padding: 20px;
+    border-radius: 8px;
+    max-width: 90%;
+    max-height: 90%;
+}
+
+.crop-canvas-wrapper {
+    position: relative;
+    overflow: hidden;
+    background: #eee;
+    border: 2px dashed #ccc;
+}
+
+.crop-canvas-wrapper canvas {
+    display: block;
+}
+
+.crop-box {
+    position: absolute;
+    border: 2px solid var(--card-primary);
+    background: rgba(30, 136, 229, 0.1);
+    cursor: move;
+    box-shadow: 0 0 0 9999px rgba(0, 0, 0, 0.5);
+}
+
+.crop-box::before {
+    content: '';
+    position: absolute;
+    top: -2px;
+    left: -2px;
+    right: -2px;
+    bottom: -2px;
+    border: 1px dashed var(--card-primary);
+}
+
+.crop-handle {
+    position: absolute;
+    width: 12px;
+    height: 12px;
+    background: var(--card-primary);
+    border: 2px solid white;
+    border-radius: 50%;
+    cursor: pointer;
+}
+
+.crop-handle.top-left { top: -6px; left: -6px; cursor: nw-resize; }
+.crop-handle.top-right { top: -6px; right: -6px; cursor: ne-resize; }
+.crop-handle.bottom-left { bottom: -6px; left: -6px; cursor: sw-resize; }
+.crop-handle.bottom-right { bottom: -6px; right: -6px; cursor: se-resize; }
+
+.crop-buttons {
+    margin-top: 15px;
+    display: flex;
+    gap: 10px;
+    justify-content: center;
+}
+
+.crop-btn {
+    padding: 10px 20px;
+    border: none;
+    border-radius: 6px;
+    font-size: 14px;
+    cursor: pointer;
+}
+
+.crop-btn.cancel {
+    background: #f0f0f0;
+    color: #333;
+}
+
+.crop-btn.confirm {
+    background: #172A88;
+    color: white;
+}
+
+.card-header {
+    background: var(--card-primary);
+    padding: 50px 73px 20px 64px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: 105px;
+}
+
+.card-header .university-name {
+    color: var(--card-title-color);
+    font-size: 42px;
+    font-family: var(--font-heading);
+    letter-spacing: 0.6px;
+}
+
+.card-header .card-type {
+    color: var(--card-title-color);
+    font-size: 34px;
+    font-family: var(--font-body);
+    letter-spacing: 0.8px;
+}
+
+.card-body {
+    flex: 1;
+    display: flex;
+    padding: 30px 0 30px 38px;
+    background: #ffffff;
+}
+
+.photo-section {
+    width: 280px;
+    height: 330px;
+    background: #b5d5ec;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    position: relative;
+    flex-shrink: 0;
+}
+
+.photo-section img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.photo-section .placeholder {
+    font-size: 30px;
+    text-align: center;
+    padding: 10px;
+}
+
+.info-section {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    font-family: var(--font-body);
+    line-height: 1;
+    min-width: 0;
+}
+
+.info-header .student-id {
+    font-size: 23px;
+    letter-spacing:2px;
+    
+    padding-left: 28px;
+}
+
+.info-header .student-id span {
+    margin-left: 8px;
+}
+
+.student-name {
+    font-size: 34px;
+    margin: 28px 16px 25px 16px;
+    padding-right: 10px;
+    text-align: center;
+    letter-spacing: 1.5px;
+    white-space: nowrap;
+    overflow: hidden;
+}
+
+.divider {
+    height: 4px;
+    background: var(--card-primary);
+    margin: 0 38px 14px 28px;
+}
+
+.info-grid {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    gap: 10px 26px;
+    align-items: center;
+    letter-spacing:2px;
+    font-size: 23px;
+    line-height: 1.2;
+    padding-left: 28px;
+    padding-right: 32px;
+}
+
+.info-grid .label {
+    padding-right: 10px;
+    text-align: right;
+}
+
+.info-grid .value {
+    letter-spacing:1px;
+    white-space: nowrap;
+}
+#display-noble-phantasm ruby {
+    ruby-align: space-between;
+}
+#display-noble-phantasm ruby rt {
+    padding-bottom: 2px;
+    font-size: 15px;
+    letter-spacing:  0.6px;
+}
+
+#display-noble-phantasm{
+    padding-bottom: 12px;
+    height: 60px;
+}
+
+.explain{
+    font-size: 18px;
+    padding: 14px 0 8px 28px;
+    letter-spacing:  1.4px;
+}
+
+.info-section .university-name{
+    font-size: 26px;
+    text-align: right;
+    padding-right: 85px;
+    letter-spacing:  1px;
+}
+
+.card-footer {
+    background: var(--card-primary);
+    height: 40px;
+}
+
+@media (max-width: 900px) {
+    .container {
+        flex-direction: column;
+        align-items: center;
+    }
+
+    .control-panel {
+        width: 100%;
+    }
+}
