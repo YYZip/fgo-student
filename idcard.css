@@ -195,6 +195,9 @@ input, textarea, select {
     border-radius: 8px;
     max-width: 90%;
     max-height: 90%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
 }
 
 .crop-canvas-wrapper {
@@ -214,6 +217,9 @@ input, textarea, select {
     background: rgba(30, 136, 229, 0.1);
     cursor: move;
     box-shadow: 0 0 0 9999px rgba(0, 0, 0, 0.5);
+    touch-action: none;
+    -webkit-user-select: none;
+    user-select: none;
 }
 
 .crop-box::before {
@@ -228,18 +234,21 @@ input, textarea, select {
 
 .crop-handle {
     position: absolute;
-    width: 12px;
-    height: 12px;
+    width: 24px;
+    height: 24px;
     background: var(--card-primary);
-    border: 2px solid white;
+    border: 3px solid white;
     border-radius: 50%;
     cursor: pointer;
+    touch-action: none;
+    -webkit-user-select: none;
+    user-select: none;
 }
 
-.crop-handle.top-left { top: -6px; left: -6px; cursor: nw-resize; }
-.crop-handle.top-right { top: -6px; right: -6px; cursor: ne-resize; }
-.crop-handle.bottom-left { bottom: -6px; left: -6px; cursor: sw-resize; }
-.crop-handle.bottom-right { bottom: -6px; right: -6px; cursor: se-resize; }
+.crop-handle.top-left { top: -12px; left: -12px; cursor: nw-resize; }
+.crop-handle.top-right { top: -12px; right: -12px; cursor: ne-resize; }
+.crop-handle.bottom-left { bottom: -12px; left: -12px; cursor: sw-resize; }
+.crop-handle.bottom-right { bottom: -12px; right: -12px; cursor: se-resize; }
 
 .crop-buttons {
     margin-top: 15px;
@@ -377,18 +386,31 @@ input, textarea, select {
     letter-spacing:1px;
     white-space: nowrap;
 }
-#display-noble-phantasm ruby {
-    ruby-align: space-between;
-}
-#display-noble-phantasm ruby rt {
-    padding-bottom: 2px;
-    font-size: 15px;
-    letter-spacing:  0.6px;
-}
-
 #display-noble-phantasm{
     padding-bottom: 12px;
-    height: 60px;
+    min-height: 60px;
+    display: inline-flex;
+    flex-direction: column;
+    align-items: flex-start;
+    width: max-content;
+    max-width: 100%;
+}
+
+#display-noble-phantasm .np-name,
+#display-noble-phantasm .np-reading {
+    width: 100%;
+    text-align: justify;
+    text-align-last: justify;
+}
+
+#display-noble-phantasm .np-name {
+    line-height: 1.2;
+}
+
+#display-noble-phantasm .np-reading {
+    font-size: 15px;
+    letter-spacing: 0.6px;
+    line-height: 1.4;
 }
 
 .explain{
@@ -410,12 +432,64 @@ input, textarea, select {
 }
 
 @media (max-width: 900px) {
+    body {
+        padding: 12px;
+    }
+
     .container {
         flex-direction: column;
         align-items: center;
+        gap: 16px;
     }
 
     .control-panel {
         width: 100%;
+        padding: 12px;
+    }
+
+    .control-panel h2 {
+        font-size: 18px;
+        margin-bottom: 16px;
+        padding-bottom: 8px;
+    }
+
+    .control-group {
+        margin-bottom: 14px;
+    }
+
+    .control-group label {
+        font-size: 14px;
+        margin-bottom: 6px;
+    }
+
+    .control-group input[type="text"],
+    .control-group input[type="file"],
+    .control-group select {
+        padding: 8px 10px;
+        font-size: 14px;
+    }
+
+    .control-group input[type="color"] {
+        height: 36px;
+    }
+
+    .control-groups-row {
+        gap: 12px;
+        margin-bottom: 14px;
+    }
+
+    .export-btn {
+        padding: 10px;
+        font-size: 14px;
+    }
+
+    .card-title {
+        font-size: 22px;
+        margin-bottom: 12px;
+    }
+
+    .tips-section {
+        font-size: 12px;
+        margin-bottom: 12px;
     }
 }

@@ -79,8 +79,8 @@ photoUpload.addEventListener('change', function(e) {
 });
 
 function showCropModal(img) {
-    var maxWidth = 600;
-    var maxHeight = 500;
+    var maxWidth = Math.min(600, window.innerWidth * 0.85);
+    var maxHeight = Math.min(500, window.innerHeight * 0.6);
     var width = img.width;
     var height = img.height;
 
@@ -118,6 +118,7 @@ function showCropModal(img) {
     setCropBox(boxX, boxY, boxWidth, boxHeight);
 
     cropModal.classList.add('show');
+    document.body.style.overflow = 'hidden';
 }
 
 function setCropBox(x, y, w, h) {
@@ -133,16 +134,17 @@ var resizeHandle = null;
 var dragStartX, dragStartY;
 var boxStartX, boxStartY, boxStartW, boxStartH;
 
-cropBox.addEventListener('mousedown', function(e) {
+cropBox.addEventListener('pointerdown', function(e) {
     if (e.target.classList.contains('crop-handle')) return;
     isDragging = true;
     dragStartX = e.clientX;
     dragStartY = e.clientY;
     boxStartX = parseFloat(cropBox.style.left);
     boxStartY = parseFloat(cropBox.style.top);
+    e.target.setPointerCapture(e.pointerId);
 });
 
-document.addEventListener('mousemove', function(e) {
+document.addEventListener('pointermove', function(e) {
     if (isDragging) {
         var dx = e.clientX - dragStartX;
         var dy = e.clientY - dragStartY;
@@ -247,7 +249,13 @@ document.addEventListener('mousemove', function(e) {
     }
 });
 
-document.addEventListener('mouseup', function() {
+document.addEventListener('pointerup', function() {
+    isDragging = false;
+    isResizing = false;
+    resizeHandle = null;
+});
+
+document.addEventListener('pointercancel', function() {
     isDragging = false;
     isResizing = false;
     resizeHandle = null;
@@ -255,7 +263,7 @@ document.addEventListener('mouseup', function() {
 
 var handles = document.querySelectorAll('.crop-handle');
 handles.forEach(function(handle) {
-    handle.addEventListener('mousedown', function(e) {
+    handle.addEventListener('pointerdown', function(e) {
         e.stopPropagation();
         isResizing = true;
         resizeHandle = handle.classList;
@@ -265,12 +273,16 @@ handles.forEach(function(handle) {
         boxStartY = parseFloat(cropBox.style.top);
         boxStartW = parseFloat(cropBox.style.width);
         boxStartH = parseFloat(cropBox.style.height);
+        e.target.setPointerCapture(e.pointerId);
     });
 });
 
-cropCancel.addEventListener('click', function() {
+function closeCropModal() {
     cropModal.classList.remove('show');
-});
+    document.body.style.overflow = '';
+}
+
+cropCancel.addEventListener('click', closeCropModal);
 
 cropConfirm.addEventListener('click', function() {
     var x = parseFloat(cropBox.style.left) * scaleRatio;
@@ -288,12 +300,62 @@ cropConfirm.addEventListener('click', function() {
     var croppedDataUrl = outputCanvas.toDataURL('image/png');
     photoArea.innerHTML = '<img src="' + croppedDataUrl + '" alt="证件照">';
 
-    cropModal.classList.remove('show');
+    closeCropModal();
 });
 
 // 字间距自动调节
 function autoFitLetterSpacing(element, defaultLS, minLS) {
     if (!element) return;
+
+    var npName = element.querySelector('.np-name');
+    var npReading = element.querySelector('.np-reading');
+
+    if (npName || npReading) {
+        var availableWidth = element.clientWidth;
+
+        if (npName) {
+            npName.style.letterSpacing = defaultLS + 'px';
+            var nameScrollWidth = npName.scrollWidth;
+            if (nameScrollWidth > availableWidth + 1) {
+                var low = minLS;
+                var high = defaultLS;
+                var best = minLS;
+                while (high - low > 0.05) {
+                    var mid = (low + high) / 2;
+                    npName.style.letterSpacing = mid + 'px';
+                    if (npName.scrollWidth <= availableWidth + 1) {
+                        best = mid;
+                        low = mid;
+                    } else {
+                        high = mid;
+                    }
+                }
+                npName.style.letterSpacing = best + 'px';
+            }
+        }
+
+        if (npReading) {
+            npReading.style.letterSpacing = defaultLS + 'px';
+            var readingScrollWidth = npReading.scrollWidth;
+            if (readingScrollWidth > availableWidth + 1) {
+                var low = minLS;
+                var high = defaultLS;
+                var best = minLS;
+                while (high - low > 0.05) {
+                    var mid = (low + high) / 2;
+                    npReading.style.letterSpacing = mid + 'px';
+                    if (npReading.scrollWidth <= availableWidth + 1) {
+                        best = mid;
+                        low = mid;
+                    } else {
+                        high = mid;
+                    }
+                }
+                npReading.style.letterSpacing = best + 'px';
+            }
+        }
+        return;
+    }
 
     element.style.letterSpacing = defaultLS + 'px';
 
@@ -466,7 +528,7 @@ function updateNoblePhantasmDisplay() {
     var reading = inputNpReading.value.trim();
 
     if (name || reading) {
-        displayNoblePhantasm.innerHTML = '<ruby><rb>' + (name || '——') + '</rb><rt>' + (reading || '') + '</rt></ruby>';
+        displayNoblePhantasm.innerHTML = '<div class="np-reading">' + (reading || '') + '</div><div class="np-name">' + (name || '——') + '</div>';
     } else {
         displayNoblePhantasm.textContent = '——';
     }
@@ -497,7 +559,7 @@ var tips = [
     '👓 我们来玩一辈子FGO吧！',
     '👓 不会日语，如果有错字也很正常（悲）',
     '👓 输入框优先级高于选择',
-    '👓 官图就是822×515，别攻击导出太糊，可以直接截图',
+    '👓 官图就是822×515，觉得导出太糊可以直接截图',
     '👓 这个游戏能活11年，在座的各位都有责任',
     '👓 切换规则属性会改变颜色，选色之前先选这个',
     '👓 文本输入过长会太挤或超过边框……莫扎特加油',
